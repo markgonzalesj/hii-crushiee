@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffd1dc,#ffb6c1,#ffc0cb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.screen{
+    text-align:center;
+    animation:fade .8s ease;
+    z-index:10;
+}
+
+.hidden{
+    display:none;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.box{
+    width:200px;
+    height:200px;
+    background:#ff69b4;
+    border-radius:15px;
+    position:relative;
+    cursor:pointer;
+    margin:auto;
+    box-shadow:0 0 40px rgba(255,105,180,.5);
+    transition:.3s;
+}
+
+.box:hover{
+    transform:scale(1.05);
+}
+
+.lid{
+    width:220px;
+    height:45px;
+    background:#ff1493;
+    position:absolute;
+    top:-20px;
+    left:-10px;
+    border-radius:12px;
+}
+
+.card{
+    width:360px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+button{
+    border:none;
+    padding:12px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    font-size:16px;
+}
+
+.yes{
+    background:#ff4f9a;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+    position:absolute;
+}
+
+#letter{
+    min-height:180px;
+    line-height:1.7;
+}
+
+.heart{
+    position:absolute;
+    pointer-events:none;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-150px);
+        opacity:0;
+    }
+}
+
+.bigheart{
+    font-size:120px;
+    animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.1);
+    }
+}
+
+.glow{
+    animation:glow 2s infinite;
+}
+
+@keyframes glow{
+    50%{
+        text-shadow:0 0 20px hotpink;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="giftScreen" class="screen">
+    <div class="box" onclick="openGift()">
+        <div class="lid"></div>
+    </div>
+    <h2 style="margin-top:20px;">click the gift 🎁</h2>
+</div>
+
+<div id="letterScreen" class="screen hidden">
+    <div class="card">
+        <h2>💌</h2>
+        <br>
+        <p id="letter"></p>
+        <br>
+        <button id="nextBtn" class="yes hidden" onclick="showQuestion()">
+            next 💖
+        </button>
+    </div>
+</div>
+
+<div id="questionScreen" class="screen hidden">
+    <div class="card">
+        <h2>pede ba ako nalang? 🥺💖</h2>
+        <br>
+        <button class="yes" onclick="acceptLove()">yes 💕</button>
+        <button class="no" id="noBtn">no 😭</button>
+    </div>
+</div>
+
+<div id="finalScreen" class="screen hidden">
+    <div class="bigheart">❤️</div>
+    <h1 class="glow">totoo na yan 💖</h1>
+    <br>
+    <h2>wala nang bawian 😘</h2>
+</div>
+
+<script>
+
+for(let i=0;i<50;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(4+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+}
+
+function openGift(){
+
+    giftScreen.classList.add("hidden");
+    letterScreen.classList.remove("hidden");
+
+    const text =
+`every time i talk to you,
+
+something in me starts to change.
+
+what began as simple conversations
+slowly became the best part of my day.
+
+your messages make me smile,
+your presence brings me comfort,
+and talking to you never feels like enough.
+
+before i keep this feeling any longer,
+
+there is something i want to ask...`;
+
+    let i = 0;
+
+    function typeWriter(){
+        if(i < text.length){
+            document.getElementById("letter").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter,35);
+        }else{
+            document.getElementById("nextBtn").classList.remove("hidden");
+        }
+    }
+
+    typeWriter();
+}
+
+function showQuestion(){
+    letterScreen.classList.add("hidden");
+    questionScreen.classList.remove("hidden");
+}
+
+const noBtn = document.getElementById("noBtn");
+
+const messages = [
+    "sure ka? 🥺",
+    "isipin mo ulit 😭",
+    "baka naman 💖",
+    "wala ka choice 😆"
+];
+
+let count = 0;
+
+noBtn.addEventListener("mouseover",()=>{
+
+    if(count < messages.length){
+        noBtn.innerText = messages[count];
+    }
+
+    count++;
+
+    const x = Math.random() * (window.innerWidth - 180);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function acceptLove(){
+
+    questionScreen.classList.add("hidden");
+    finalScreen.classList.remove("hidden");
+
+    for(let i=0;i<100;i++){
+
+        let heart=document.createElement("div");
+
+        heart.innerHTML=Math.random()>0.5 ? "💖" : "💕";
+
+        heart.style.position="absolute";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.top="-50px";
+        heart.style.fontSize="30px";
+
+        document.body.appendChild(heart);
+
+        let pos=0;
+
+        let fall=setInterval(()=>{
+
+            pos+=5;
+            heart.style.top=pos+"px";
+
+            if(pos>window.innerHeight){
+                clearInterval(fall);
+                heart.remove();
+            }
+
+        },20);
+    }
+}
+</script>
+
+</body>
+</html>
